@@ -1,0 +1,256 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Josefin Sans", sans-serif;
+}
+
+body{
+    background:#161722;
+    color: #cacde8;
+    height:100vh;
+    width:100%;
+    overflow-x:hidden;
+}
+.container{
+    display:flex;
+    justify-content:center;
+    width:100%;
+    padding:0 16px;
+    z-index:10;
+}
+.banner{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:280px;
+    overflow: hidden;
+    z-index: -1;
+}
+#banner_img{
+    width:100%;
+    height:100%;
+    /* background:linear-gradient(135deg, #492277 0%,#1c3272 100%); */
+    object-fit:cover;
+    /* opacity:0.7; */
+    /* display:block; */
+}
+
+/* #banner_img_light{
+    background:url("./images/bg-desktop-light.jpg");
+} */
+
+
+
+.task_app{
+    width:100%;
+    max-width:900px;
+    margin-top:180px;
+    position:relative;
+    z-index:20px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:32px;
+}
+.header h1{
+    letter-spacing:12px;
+    color:white;
+    font-size:35px;
+}
+.theme_btn{
+    background:none;
+    border:none;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.input_area{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background:#25273c;
+    padding:16px 20px;
+    border-radius:6px;
+    margin-bottom:24px;
+}
+
+.circle{
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    border:1px solid #393a4b;
+}
+
+#input_text{
+    /* width:800px; */
+    flex:1;
+    background:none;
+    border:none;
+    outline:none;
+    font-size:16px;
+    color:#cacde8;
+}
+#input_text::placeholder{
+    color:#777a92;
+}
+
+.board_container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+}
+.board{
+    background:#25273c;
+    border-radius:6px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+}
+.board_header{
+    background:#1e2032;
+    padding:14px 20px;
+    border-bottom:1px solid #393a4b;
+}
+.board_header h2{
+    font-size:14px;
+    letter-spacing:1px;
+    color:#777a92;
+}
+.todo_list{
+    list-style:none;
+    height:300px;
+    overflow-y:auto;
+
+}
+
+
+
+
+
+.board_footer{
+    padding:14px 20px;
+    font-size:14px;
+    color:#777a92;
+    border-top:1px solid #393a4b;
+    display:flex;
+    align-items:center;
+}
+.completed_btn{
+    justify-content:flex-end;
+}
+#clear_completed_btn{
+    background:none;
+    border:none;
+    font-size:13px;
+    color:#777a92;
+    cursor:pointer;
+}
+#clear_completed_btn:hover{
+    color:#cacde8;
+}
+.drag_hint{
+    text-align:center;
+    color:#777a92;
+    font-size:14px;
+    margin-top:32px;
+}
+
+
+
+@media (max-width: 768px){
+    .board_container{
+        grid-template-columns:1fr;
+        gap:20px;
+    }
+    .task_app{
+        margin-top:40px;
+    }
+    .banner{
+        height:220px;
+    }
+}
+
+
+
+
+
+.todo_text{
+    flex:1;
+    font-size:16px;
+    color:#cacde8;
+    cursor:pointer;
+}
+
+.todo_item{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:16px 20px;
+    border-bottom:1px solid #393a4b;
+    /* border-bottom:1px solid black; */
+    background:#25273c;
+    list-style:none;
+
+}
+
+.check_btn{
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    border:1px solid #393a4b;
+    background:transparent;
+    cursor:pointer;
+    
+    /* pointer-events:auto; */
+}
+
+.checked{
+    background:linear-gradient(135deg, #55ddff, #c058f3);
+    border:none;
+}
+.checked::after{
+    content:'✔';
+    color:white;
+    font-size:12px;
+}
+
+#completed_list .todo_text{
+    text-decoration:line-through;
+    /* color:#4d5067; */
+}
+
+
+
+
+/* body.light_theme .banner{
+    background:url("./images/bg-desktop-light.jpg");
+    opacity:1;
+} */
+body.light_theme{
+    background:#fafafa;
+    color:#494c6b;
+}
+/* body.light_theme .todo_container,  */
+body.light_theme .todo_item,
+body.light_theme input{
+    background:white;
+    color:#494c6b;
+}
+body.light_theme .theme_btn i{
+    color:white;
+    font-size:12px;
+    cursor:pointer;
+}
+
+body.light_theme .task_app{
+    filter:invert(100%);
+}
+
+body.light_theme .todo_list{
+    filter:invert(100%);
+}
